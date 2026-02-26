@@ -28,6 +28,38 @@ except ImportError as e:
     print(f"❌ Erreur d'importation: {e}")
     sys.exit(1)
 
+def get_auth_credentials():
+    auth_users = os.getenv("GRADIO_AUTH_USERS", "").strip()
+    if auth_users:
+        credentials = []
+        for pair in auth_users.split(","):
+            item = pair.strip()
+            if not item:
+                continue
+            if ":" not in item:
+                raise ValueError("GRADIO_AUTH_USERS doit être au format user:password,user2:password2")
+            username, password = item.split(":", 1)
+            username = username.strip()
+            password = password.strip()
+            if not username or not password:
+                raise ValueError("Chaque entrée de GRADIO_AUTH_USERS doit contenir un user et un password")
+            credentials.append((username, password))
+        if credentials:
+            return credentials
+
+    username = os.getenv("GRADIO_USERNAME", "").strip()
+    password = os.getenv("GRADIO_PASSWORD", "").strip()
+
+    if username or password:
+        if not username or not password:
+            raise ValueError("GRADIO_USERNAME et GRADIO_PASSWORD doivent être définis ensemble")
+        return [(username, password)]
+
+    default_username = "admin"
+    default_password = "change-me"
+    print("⚠️ Aucun identifiant fourni, utilisation des credentials par défaut: admin / change-me")
+    return [(default_username, default_password)]
+
 def process_image(image, eye_intensity, lip_intensity, makeup_intensity, 
                   add_hair, hair_intensity, overall_intensity):
     """
@@ -261,11 +293,14 @@ with gr.Blocks(title="Transformateur Facial Masculin → Féminin", theme=gr.the
 if __name__ == "__main__":
     # Créer le dossier examples s'il n'existe pas
     os.makedirs("examples", exist_ok=True)
+
+    auth_credentials = get_auth_credentials()
     
     # Lancer l'application
     demo.launch(
         server_name="0.0.0.0",
         server_port=7860,
+        auth=auth_credentials,
         share=False,  # Mettre à True pour un lien public
         debug=True
     )

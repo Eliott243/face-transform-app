@@ -31,6 +31,25 @@ This project provides tools for face feminization using computer vision techniqu
 
 ## Usage
 
+### Web App (Gradio)
+```bash
+python app_gradio.py
+```
+
+By default, the web app now requires login with:
+- Username: `admin`
+- Password: `change-me`
+
+You can override credentials with environment variables:
+```bash
+# Single user
+set GRADIO_USERNAME=myuser
+set GRADIO_PASSWORD=mypassword
+
+# Or multiple users (comma-separated)
+set GRADIO_AUTH_USERS=user1:pass1,user2:pass2
+```
+
 ### Basic Usage
 ```bash
 python main.py input_image.jpg output_image.jpg
