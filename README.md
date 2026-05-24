@@ -94,5 +94,6 @@ python main.py input.jpg output.jpg --debug
 - Includes comprehensive error handling and validation
 
 ## Author
+elie katende kazwela
 
-Assistant IA spécialisé en vision par ordinateur et traitement d'images
+
